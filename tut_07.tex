@@ -88,225 +88,264 @@ $W, X, Y, Z$ mentioned here are \alert{sets} of attributes.\\
 \end{itemize}
 \end{frame}
 
+\section{Question}
+\begin{frame}{Question}
+\small
+Your company, Apasaja Private Limited, is commissioned by an online company offering several services to design the relational schema the management of their users' profiles. A service is fully described and identified by its name. Each user can register to one or more services. A user is uniquely identified by her email as well as by her mobile number. Each user has both a postal address and a country of residence. The postal address, however, unambiguously identifies the country in which it is located. There can be several users with the same
+address.
+
+However, we are only given an abstract schema for this application. 
+Consider the relations $R = \{ A, B, C, D, E \}$ with the set of functional dependencies $\Sigma = \{ \{ A \} \to \{ A, B, C \}, \{ A, B \} \to \{ A \}, \{ B, C \} \to \{ A, D \}, \{ B \} \to \{ A, B \}, \{ C \} \to \{ D \} \}$.
+
+\end{frame}
+
+\begin{frame}{Question}
+1. Functional Dependencies
+\begin{enumerate}
+    \item[(a)] From the functional dependencies in $\Sigma$ and the text description of the application, can you figure out a mapping of the attributes and the letters?
+    \item[(b)] Compute the attribute closures of the attributes in $R$ with $\Sigma$ in order to find the candidate keys of $R$ with $\Sigma$.
+    \item[(c)] Find the prime attributes.
+\end{enumerate}
+
+2. Minimal Cover
+\begin{enumerate}
+    \item[(a)] Compute a minimal cover of \( R \) with $\Sigma$.
+    \item[(b)] Compute a canonical cover of $R$ with $\Sigma$.
+\end{enumerate}
+
+\end{frame}
 \section{Solutions}
-
-\begin{frame}[fragile]{Question 1.a.}
+\begin{frame}{Question 1.a.}
 \tiny
-Your company, Apasaja Private Limited, is commissioned by \emph{Toko Kopi Luwak} to design the relational schema for coffee beans, drinks, and cafes. We are given
-\[
-R=\{A,B,C,D,E,F,G,H\},\\
-\Sigma=\{\{A\} \to \{C,E\},\{A,B\} \to \{D\},\{F\} \to \{H\},\{C,E\} \to \{A\},\{B,C,E\} \to \{D\},\{A,B,F\} \to \{D,G\},\{B,C,E,F\} \to \{G\}\}.
-\]
-
+Your company, Apasaja Private Limited, is commissioned by an online company offering several services to design the relational schema the management of their users' profiles. A \textcolor{red}{service is fully described and identified by its name}. Each user can register to one or more services. \textcolor{blue}{A user is uniquely identified by her \textbf{email} as well as by her \textbf{mobile number}}. Each user has both a postal address and a country of residence. \textcolor{teal}{The \textbf{postal address}, however, unambiguously identifies the \textbf{country}} in which it is located. There can be several users with the same
+address.
 \pause
+
+\vspace{0.2cm}
 \footnotesize
-\vspace{0.5em}
-\begin{columns}
-\begin{column}{0.48\textwidth}
-\vspace{0.5em}
-\textbf{Attribute mapping}\\[-0.2em]
-\begin{tabular}{@{}ll@{}}
-\toprule
-\textbf{Symbol} & \textbf{Meaning} \\
-\midrule
-A & \texttt{name} (bean brand) \\
-B & \texttt{dname} (drink name) \\
-C & \texttt{cultivar} \\
-D & \texttt{price} \\
-\bottomrule
-\end{tabular}
-\end{column}
-\pause
-\begin{column}{0.48\textwidth}
-\textbf{Attribute mapping}\\[-0.2em]
-\begin{tabular}{@{}ll@{}}
-\toprule
-\textbf{Symbol} & \textbf{Meaning} \\
-\midrule
-E & \texttt{region} \\
-F & \texttt{bname} (branch) \\
-G & \texttt{qty} (quantity sold) \\
-H & \texttt{address} \\
-\bottomrule
-\end{tabular}
-\end{column}
-\end{columns}
+\textcolor{blue}{$\{A\}\rightarrow\{A,B,C\} \implies \{A\}\rightarrow \{B\}$ and $\{B\}\rightarrow \{A\}$: A and B are Email and Mobile number or vice versa.}
+\vspace{0.2cm}
 
-\medskip
-\scriptsize
-\textcolor{teal}{Notes: A bean is identified by \alert{name} or by \alert{(cultivar, region)}; a drink name is unique \emph{per bean}; branches sell drinks, with address and quantity recorded.}
+\pause
+\textcolor{teal}{$\{C\}\rightarrow\{D\}$: C is the postal address and D is the country.}
+
+\vspace{0.2cm}
+\pause
+\textcolor{red}{Service does not depend on anything, neither implies anything. Thus E is the Service attribute.}
+
 \end{frame}
 
-\begin{frame}{Question 1.b. \; Candidate keys via closures}
-\scriptsize
-$\Sigma=\{\{A\} \to \{C,E\},\{A,B\} \to \{D\},\{F\} \to \{H\},\{C,E\} \to \{A\},\{B,C,E\} \to \{D\},\{A,B,F\} \to \{D,G\},\{B,C,E,F\} \to \{G\}\}$.\\
-\textbf{Observation:} Since \alert{$B$} and \alert{$F$} never appear on the RHS of any FD, \alert{every key must contain $B$ and $F$}. We enumerate closures starting from supersets of $\{B,F\}$.
+\begin{frame}{Question 1.b.}
+\tiny
+\begin{columns}
+    \begin{column}{0.3\textwidth}
+    $
+    \{A\}^+ = \{B, C, A, D\} \\
+    \{B\}^+ = \{B, C, A, D\} \\
+    \{C\}^+ = \{C, D\} \\
+    \{D\}^+ = \{D\} \\
+    \{E\}^+ = \{E\} \\
+    \{B, A\}^+ = \{B, C, A, D\} \\
+    \{C, A\}^+ = \{B, C, A, D\} \\
+    \{D, A\}^+ = \{A, B, C, D\} \\
+    \alert{\{E, A\}^+ = \{B, C, A, E, D\}} \\
+    \{B, C\}^+ = \{A, B, C, D\} \\$    
+    \end{column}
+    \pause
+    \begin{column}{0.3\textwidth}
+        $\{B, D\}^+ = \{B, C, A, D\} \\
+        \alert{\{E, B\}^+ = \{B, C, A, E, D\}} \\
+        \{C, D\}^+ = \{C, D\} \\
+        \{E, C\}^+ = \{E, C, D\} \\
+        \{E, D\}^+ = \{E, D\} \\
+        \{B, C, A\}^+ = \{B, C, A, D\} \\
+        \{B, D, A\}^+ = \{A, B, C, D\} \\
+        \alert{\{E, B, A\}^+ = \{B, C, A, E, D\}} \\
+        \{C, D, A\}^+ = \{A, B, C, D\} \\
+        \alert{\{E, C, A\}^+ = \{B, C, A, E, D\}} \\$
+    \end{column}
+    \pause
+    \begin{column}{0.34\textwidth}
+        $\alert{\{E, D, A\}^+ = \{A, B, C, D, E\}} \\
+\{B, C, D\}^+ = \{A, B, C, D\} \\
+\alert{\{E, B, C\}^+ = \{A, B, C, D, E\}} \\
+\alert{\{E, B, D\}^+ = \{A, B, C, D, E\}} \\
+\{E, C, D\}^+ = \{E, C, D\} \\
+\{B, C, D, A\}^+ = \{B, C, D, A\} \\
+\alert{\{E, B, C, A\}^+ = \{B, C, A, E, D\} \\
+\{E, B, D, A\}^+ = \{A, B, C, D, E\} \\
+\{E, C, D, A\}^+ = \{A, B, C, D, E\} \\
+\{E, B, C, D\}^+ = \{A, B, C, D, E\} \\
+\{C, D, E, B, A\}^+ = \{A, B, C, D, E\}}$
+    \end{column}
+\end{columns}
+
+\normalsize
+% \pause
+% The ones in \alert{red} are the superkeys.
+
+% \pause
+% A close look reveals that either \alert{\{A,E\}} or \alert{\{B,E\}} is the \alert{smallest subset} of all the superkeys and are superkeys themselves, and thus are the \alert{candidate keys}.
+
+\vspace{0.2cm}
+\pause
+It's tedious to compute them all on paper!
 
 \pause
-\tiny
 \vspace{0.3cm}
+Here's some help: \href{https://github.com/pratik2358/fucntional_dep}{\textcolor{blue}{Check it out!} (also find mistakes if any)}  
+\end{frame}
+
+\begin{frame}{Question 1.b. continued}
+    \tiny
 \begin{columns}
-\begin{column}{0.32\textwidth}
-\textbf{Size 2}\\
-$\{B,F\}^+ = \{B,F,H\}$ \; (not a key)
+    \begin{column}{0.3\textwidth}
+    $
+    \{A\}^+ = \{B, C, A, D\} \\
+    \{B\}^+ = \{B, C, A, D\} \\
+    \{C\}^+ = \{C, D\} \\
+    \{D\}^+ = \{D\} \\
+    \{E\}^+ = \{E\} \\
+    \{B, A\}^+ = \{B, C, A, D\} \\
+    \{C, A\}^+ = \{B, C, A, D\} \\
+    \{D, A\}^+ = \{A, B, C, D\} \\
+    \alert{\{E, A\}^+ = \{B, C, A, E, D\}} \\
+    \{B, C\}^+ = \{A, B, C, D\} \\$    
+    \end{column}
 
-\medskip
-\textbf{Size 3 (supersets of $\{B,F\}$)}\\
-$\alert{\{A,B,F\}^+ = \{A,B,C,D,E,F,G,H\}}$ \\
-$\{B,C,F\}^+ = \{B,C,F,H\}$ \\
-$\{B,D,F\}^+ = \{B,D,F,H\}$ \\
-$\{B,E,F\}^+ = \{B,E,F,H\}$ \\
-$\{B,F,G\}^+ = \{B,F,G,H\}$ \\
-$\{B,F,H\}^+ = \{B,F,H\}$
-\end{column}
-\pause
-\begin{column}{0.34\textwidth}
-\textbf{Size 4 (not containing $\{A,B,F\}$)}\\
-$\{B,C,D,F\}^+ = \{B,C,D,F,H\}$ \\
-$\alert{\{B,C,E,F\}^+ = \{A,B,C,D,E,F,G,H\}}$ \\
-$\{B,C,F,G\}^+ = \{B,C,F,G,H\}$ \\
-$\{B,C,F,H\}^+ = \{B,C,F,H\}$ \\
-$\{B,D,E,F\}^+ = \{B,D,E,F,H\}$ \\
-$\{B,D,F,G\}^+ = \{B,D,F,G,H\}$ \\
-$\{B,D,F,H\}^+ = \{B,D,F,H\}$ \\
-$\{B,E,F,G\}^+ = \{B,E,F,G,H\}$ \\
-$\{B,E,F,H\}^+ = \{B,E,F,H\}$ \\
-$\{B,F,G,H\}^+ = \{B,F,G,H\}$
-\end{column}
-\pause
-\begin{column}{0.34\textwidth}
-\textbf{Larger supersets} (that are not supersets of keys above)\\
-All such closures remain proper subsets of $R$.
+    \begin{column}{0.3\textwidth}
+        $\{B, D\}^+ = \{B, C, A, D\} \\
+        \alert{\{E, B\}^+ = \{B, C, A, E, D\}} \\
+        \{C, D\}^+ = \{C, D\} \\
+        \{E, C\}^+ = \{E, C, D\} \\
+        \{E, D\}^+ = \{E, D\} \\
+        \{B, C, A\}^+ = \{B, C, A, D\} \\
+        \{B, D, A\}^+ = \{A, B, C, D\} \\
+        \alert{\{E, B, A\}^+ = \{B, C, A, E, D\}} \\
+        \{C, D, A\}^+ = \{A, B, C, D\} \\
+        \alert{\{E, C, A\}^+ = \{B, C, A, E, D\}} \\$
+    \end{column}
 
-\medskip
-\textbf{Conclusion}\\
-\alert{Candidate keys: $\{A,B,F\}$ and $\{B,C,E,F\}$.}
-\end{column}
+    \begin{column}{0.34\textwidth}
+        $\alert{\{E, D, A\}^+ = \{A, B, C, D, E\}} \\
+\{B, C, D\}^+ = \{A, B, C, D\} \\
+\alert{\{E, B, C\}^+ = \{A, B, C, D, E\}} \\
+\alert{\{E, B, D\}^+ = \{A, B, C, D, E\}} \\
+\{E, C, D\}^+ = \{E, C, D\} \\
+\{B, C, D, A\}^+ = \{B, C, D, A\} \\
+\alert{\{E, B, C, A\}^+ = \{B, C, A, E, D\} \\
+\{E, B, D, A\}^+ = \{A, B, C, D, E\} \\
+\{E, C, D, A\}^+ = \{A, B, C, D, E\} \\
+\{E, B, C, D\}^+ = \{A, B, C, D, E\} \\
+\{C, D, E, B, A\}^+ = \{A, B, C, D, E\}}$
+    \end{column}
 \end{columns}
 
-\medskip
-\scriptsize
-\begin{center}
-    Tedious by hand?\\
-I made your life a bit easier: \href{https://github.com/pratik2358/fucntional_dep}{\textcolor{blue}{Here}}
-\end{center}
+\normalsize
+The ones in \alert{red} are the superkeys.
+
+\pause
+A close look reveals that either \alert{\{A,E\}} or \alert{\{B,E\}} is the \alert{smallest subset} of all the superkeys and are superkeys themselves, and thus are the \alert{candidate keys}.
+
 \end{frame}
 
-\begin{frame}{Question 1.c. \; Prime attributes}
-\small
-Keys are \alert{$\{A,B,F\}$} and \alert{$\{B,C,E,F\}$}. Prime attributes are those that appear in at least one key.
+\begin{frame}{Question 1.c.}
+We have \alert{\{A,E\}} and \alert{\{B,E\}} as the \alert{candidate keys}.
 
-\medskip
-\[
-\text{Prime attributes} \;=\; \{A,B,F\}\cup\{B,C,E,F\} \;=\; \alert{\{A,B,C,E,F\}}.
-\]
+\vspace{0.2cm}
+The attributes participating in the candidate keys are called the \alert{prime attributes}.
+
+\vspace{0.2cm}
+Here the prime attributes are \alert{A, B} and \alert{E}.
+    
 \end{frame}
 
-\begin{frame}[fragile]{Question 2.a. \; Minimal cover of $R$ with $\Sigma$}
+\begin{frame}{Question 2.a.}
 \tiny
 \begin{columns}
-\begin{column}{0.30\textwidth}
-\textbf{Start from $\Sigma$:}\\
-\(
-\{A\} \to \{C,E\},\\
-\{A,B\} \to \{D\},\\
-\{F\} \to \{H\},\\
-\{C,E\} \to \{A\},\\
-\{B,C,E\} \to \{D\},\\
-\{A,B,F\} \to \{D,G\},\\
-\{B,C,E,F\} \to \{G\}.
-\)
-\end{column}
+    \begin{column}{0.2\textwidth}
+        We start with $\Sigma = \\
+        \{\{A\} &\to \{A, B, C\} \\
+        \{A, B\} &\to \{A\} \\
+        \{B, C\} &\to \{A, D\} \\
+        \{B\} &\to \{A, B\} \\
+        \{C\} &\to \{D\}\}
+        $
+    \end{column}
+    \pause
+    \begin{column}{0.2\textwidth}
+        \alert{Step 1: Simplify the right hand sides}\\
+        $
+        \{A\} \to \{A\} \\
+\{A\} \to \{B\} \\
+\{A\} \to \{C\} \\
+\{A, B\} \to \{A\} \\
+\{B, C\} \to \{A\} \\
+\{B, C\} \to \{D\} \\
+\{B\} \to \{A\} \\
+\{B\} \to \{B\} \\
+\{C\} \to \{D\}
+        $
+    \end{column}
+    \pause
+    \begin{column}{0.6\textwidth}
+        \alert{Step 2: Simplify the left hand sides}\\
+        $
+\{A\} \to \{A\} \\
+\{A\} \to \{B\} \\
+\{A\} \to \{C\} \\
+\{A, \cancel{B}\} \to \{A\} \text{ because } \{A\} \to \{A\} \\
+\{B, \cancel{C}\} \to \{A\} \text{ because } \{B\} \to \{A\} \\
+\{B, \cancel{C}\} \to \{D\} \text{ because } \{B\} \to \{D\} \text{ (we could also do } \{\cancel{B}, C\} \to \{D\} \text{ because } \{C\} \to \{D\}\text{).} \\
+&\text{Note that we know that } \{B\} \to \{D\} \text{ because } \{B\}^+ = \{A, B, C, D\}.\\
+\{B\} \to \{A\} \\
+\{B\} \to \{B\} \\
+\{C\} \to \{D\}
+$
 
-\pause
-\begin{column}{0.30\textwidth}
-\textcolor{teal}{Step 1: Split RHS}\\
-\(
-\{A\} \to \{C\},\\
-\{A\} \to \{E\},\\
-\{A,B\} \to \{D\},\\
-\{F\} \to \{H\},\\
-\{C,E\} \to \{A\},\\
-\{B,C,E\} \to \{D\},\\
-\{A,B,F\} \to \{D\},\\
-\{A,B,F\} \to \{G\},\\
-\{B,C,E,F\} \to \{G\}.
-\)
-\end{column}
-\pause
-\begin{column}{0.40\textwidth}
-\textcolor{blue}{Step 2: Reduce LHS where possible}\\
-\(
-\{A\} \to \{C\},\\
-\{A\} \to \{E\},\\
-\{A,B\} \to \{D\},\\
-\{F\} \to \{H\},\\
-\{C,E\} \to \{A\},\\
-\{B,C,E\} \to \{D\},\\
-\{A,B,\cancel{F}\} \to \{D\}\text{ because } \{A,B\} \to \{D\}\\
-\{A,B,F\} \to \{G\},\\
-\{B,C,E,F\} \to \{G\}.
-\)
-\end{column}
+    \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Question 2.a. \; Minimal cover of $R$ with $\Sigma$}
+\begin{frame}{Question 2.a. contd.}
 \begin{columns}
     \begin{column}{0.5\textwidth}
-        \textcolor{teal}{Step 3: Remove redundancies}\\
-        \(
-\{A\} \to \{C\},\\
-\{A\} \to \{E\},\\
-\cancel{\textcolor{gray}{\{A,B\} \to \{D\}}}\tiny\text{ Already exists (repetition)},\\
-\normalsize
-\{F\} \to \{H\},\\
-\{C,E\} \to \{A\},\\
-\{B,C,E\} \to \{D\},\\
-\cancel{\textcolor{gray}{\{A,B\} \to \{D\}}}\tiny\text{ because }\{A\}\to\{C,E\} \text{ and } \{B,C,E\}\to\{D\},\\
-\normalsize
-\cancel{\textcolor{gray}{\{A,B,F\} \to \{G\}}}\tiny\text{ because }\{A\}\to\{C,E\} \text{ and } \{B,C,E,F\}\to\{G\},\\
-\normalsize
-\{B,C,E,F\} \to \{G\}.
-\)
+        \alert{Step 3: Remove redundancies}\\
+\small
+$
+\cancel{\{A\} \to \{A\}} \text{ Trivial} \\
+\{A\} \to \{B\} \\
+\{A\} \to \{C\} \\
+\{B\} \to \{A\} \\
+\cancel{\{B\} \to \{D\}} \text{Can be derived from the others.} \\
+\cancel{\{B\} \to \{B\}} \text{ Trivial} \\
+\cancel{\{A\} \to \{A\}} \text{ Trivial}\\
+\{C\} \to \{D\}
+$
     \end{column}
+    \pause
     \begin{column}{0.5\textwidth}
-        \textcolor{red}{Minimal Cover}\\
-\(
-\{A\} \to \{C\},\\
-\{A\} \to \{E\},\\ 
-\{F\} \to \{H\},\\ 
-\{C,E\} \to \{A\},\\
-\{B,C,E\} \to \{D\},\\ 
-\{B,C,E,F\} \to \{G\} .
-\)
+        \alert{Minimal cover}\\
+        $
+        \{\{A\} \to \{B\}, \\
+        \{A\} \to \{C\}, \\
+        \{B\} \to \{A\}, \\
+        \{C\} \to \{D\}\}
+        $
     \end{column}
 \end{columns}
-\medskip
-\scriptsize
-\pause
-(Alternative minimal covers exist, e.g., replace $\{B,C,E\} \to \{D\}$ by $\{A,B\} \to \{D\}$ and $\{B,C,E,F\} \to \{G\}$ by $\{A,B,F\} \to \{G\}$.) \hfill
 \end{frame}
 
-\begin{frame}[fragile]{Question 2.b. \; Compact Minimal Cover (merged by LHS)}
-\small
-One Compact Minimal Cover (aka Canonical Cover) (grouping by identical LHS) is:\\
-\(
-\{A\} \to \{C,E\},\\ 
-\{F\} \to \{H\},\\ 
-\{C,E\} \to \{A\},\\ 
-\{B,C,E\} \to \{D\},\\ 
-\{B,C,E,F\} \to \{G\}
-\)
+\begin{frame}{Question 2.b.}
+\alert{Canonical cover}\\
+Just merge the dependencies according to the left hand sides:
 
-\medskip
-\scriptsize
-\end{frame}
-
-\begin{frame}
-\begin{center}
-Questions?\\
-Drop a mail at: pratik.karmakar@u.nus.edu
-\end{center}
+We get:\\
+$
+\{\{A\} \to \{B,C\},
+\{B\} \to \{A\},
+\{C\} \to \{D\}\}
+$
+    
 \end{frame}
 \end{document}
