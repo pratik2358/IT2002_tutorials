@@ -58,7 +58,7 @@
 }
 
 \author{\href{https://pratik2358.github.io/}{Pratik Karmakar}}
-\title{IT5008: Tutorial 8 — Normal Forms}
+\title{IT5008: Tutorial 8 — Boyce-Codd Normal Forms}
 \institute{
   School of Computing,\\
   National University of Singapore
@@ -78,91 +78,35 @@
 
 \section{Question}
 \begin{frame}{Question}
-\footnotesize
-Your company, Apasaja Private Limited, is commissioned by \emph{Toko Kopi Luwak} to design the relational schema for the management of their coffee beans, drinks, and cafes.\medskip
+\small
+Your company, Apasaja Private Limited, is commissioned by an online company offering several services to design the relational schema the management of their users' profiles. A service is fully described and identified by its name. Each user can register to one or more services. A user is uniquely identified by her email as well as by her mobile number. Each user has both a postal address and a country of residence. The postal address, however, unambiguously identifies the country in which it is located. There can be several users with the same
+address.
 
-A coffee bean is fully identified by its unique brand name \emph{or} by the pair (cultivar, region). A drink can be made using a particular coffee bean; the drink name is only unique \emph{per} bean (e.g., ``Espresso'' with bean ``The Waterfall'' or with bean ``La Bella''). We also record the drink price.\medskip
+However, we are only given an abstract schema for this application. 
+Consider the relations \( R = \{ A, B, C, D, E \} \) with the set of functional dependencies \( \Sigma = \{ \{ A \} \to \{ A, B, C \}, \{ A, B \} \to \{ A \}, \{ B, C \} \to \{ A, D \}, \{ B \} \to \{ A, B \}, \{ C \} \to \{ D \} \} \).
 
-A branch (identified by branch name) may sell zero or more drinks; a drink may be sold by zero or more branches. Each branch records an address, and for each (branch, drink) pair we record the quantity sold.
-\medskip
-
-We are given only an abstract schema:
-\[
-R=\{A,B,C,D,E,F,G,H\}
-\]
-\[
-\Sigma=\{\{A\} \to \{C,E\}, \{A,B\} \to \{D\}, \{F\} \to \{H\}, \{C,E\} \to \{A\},\\
-\{B,C,E\} \to \{D\}, \{A,B,F\} \to \{D,G\}, \{B,C,E,F\} \to \{G\}\}.
-\]
 \end{frame}
 
 \begin{frame}{Question}
-\footnotesize
-\textbf{1.\ Normal Form}
+1. Normal Forms
 \begin{itemize}
-  \item[(a)] Is $R$ with $\Sigma$ in 3NF?
-  \item[(b)] Is $R$ with $\Sigma$ in BCNF?
+    \item[(a)] Is \( R \) with \( \Sigma \) in BCNF?
 \end{itemize}
-\textbf{2.\ Normalisation}
+
+2. Normalisation
 \begin{itemize}
-  \item[(a)] Decompose (synthesise) $R$ with $\Sigma$ into a 3NF decomposition using the lecture algorithm.
-  \item[(b)] Is the result lossless?
-  \item[(c)] Is the result dependency preserving?
-  \item[(d)] Is the result in BCNF?
-  \item[(e)] Decompose $R$ with $\Sigma$ into a BCNF decomposition using the lecture algorithm.
-  \item[(f)] Is the result lossless?
-  \item[(g)] Is the result dependency preserving?
+    \item[(a)] Decompose $R$ with $\Sigma$ into a lossless-join BCNF decomposition using the algorithm from the lecture.
+    \item[(b)] Is the result dependency preserving?
+    \item[(c)] From the decomposition and the mapping of the attributes and the letters, can you figure out the mapping of fragments to the entity/relationship sets as mentioned in the text description?
 \end{itemize}
 \end{frame}
 
 \section{Solutions}
 
-\begin{frame}{1(a).\ Is $R$ with $\Sigma$ in 3NF?}
-\footnotesize
+\begin{frame}{Question 1.a. Is $R$ with $\Sigma$ in BCNF?}
 \pause
-\begin{block}{Criteria for 3NF}
-    If $X\to \{A\} \in \Sigma$:
-    \begin{itemize}
-        \item $X\to \{A\}$ is trivial \alert{or}
-        \item $X$ is a superkey \alert{or}
-        \item $A$ is a prime attribute
-    \end{itemize}
-\end{block}
-\pause
-\textbf{Known keys (from previous tutorial):} $\{A,B,F\}$ and $\{B,C,E,F\}$.\\
-\textbf{Prime attributes:} $\{A,B,C,E,F\}$.\\
-\pause
-Consider $\{A,B\}\to\{D\}$:
-\begin{itemize}\itemsep2pt
-\pause
-  \item Nontrivial.
-\pause
-  \item $\{A,B\}$ is \emph{not} a superkey.
-\pause
-  \item $D$ is not a prime attribute.
-\end{itemize}
-\pause
-\[
-\Rightarrow\ \ R\text{ with }\Sigma\ \alert{\textbf{is not in 3NF.}}
-\]
-\end{frame}
-
-\begin{frame}{1(b).\ Is $R$ with $\Sigma$ in BCNF?}
-\footnotesize
 \begin{columns}
-\pause
-    \begin{column}{0.5\textwidth}
-        \begin{block}{Criteria for 3NF}
-    If $X\to \{A\} \in \Sigma$:
-    \begin{itemize}
-        \item $X\to \{A\}$ is trivial \alert{or}
-        \item $X$ is a superkey \alert{or}
-        \item $A$ is a prime attribute
-    \end{itemize}
-\end{block}
-    \end{column}
-    \pause
-    \begin{column}{0.5\textwidth}
+    \begin{column}{\textwidth}
         \begin{block}{Criteria for BCNF}
     If $X\to \{A\} \in \Sigma$:
     \begin{itemize}
@@ -172,90 +116,103 @@ Consider $\{A,B\}\to\{D\}$:
 \end{block}
     \end{column}
 \end{columns}
+
 \pause
-\vspace{0.5cm}
-Since not 3NF, cannot be BCNF.\\
-A direct violation: $\{A\}\to\{C\}$ is nontrivial and
-\[
-A^+=\{A,C,E\}\subset R\quad\Rightarrow\quad \{A\}\ \text{is not a superkey}.
-\]
-So $R$ with $\Sigma$ \textbf{is not in BCNF}.
+\textbf{Compact minimal cover:}
+        $
+        \{\{A\} \to \{B, C\}, 
+        \{B\} \to \{A\},
+        \{C\} \to \{D\}\}
+        $\\
+\textbf{Candidate keys:} $\{A,E\}$ and \{B,E\}\\
+Thus all the FDs in the compact minimal cover violate both the criteria of BCNF.
 \end{frame}
 
-\begin{frame}{2(a).\ 3NF synthesis (decomposition)}
-
-\pause
-\textbf{Canonical cover:}
-$
-\{\ \{A\} \to \{C,E\},\ \{F\} \to \{H\},\ \{C,E\} \to \{A\},\ \{B,C,E\} \to \{D\},\ \{B,C,E,F\} \to \{G\}\ \}.
-$\\
-\pause
-\textbf{Candidate keys:}
-$\{A,B,F\}, \{B,C,E,F\}$\\
-\pause
-\textbf{Fragments:}\\
-$
-R_1 = \{A,C,E\}, \quad R_2 =  \{F,H\},\\
-R_3 = \{A,C,E\}, \quad R_4 =  \{B,C,D,E\}, \\
-R_5 = \{B,C,E,F,G\}\.
-$\\
-\pause
-\textbf{Remove subsumed/duplicates:}
-$R_1$ and $R_3$ are same. So, we remove $R_3$.\\
-A key fragment is not needed (the key $\{B,C,E,F\}\subseteq \{B,C,E,F,G\}$ is covered).
-\end{frame}
-
-\begin{frame}{2(b).\ Is the result dependency preserving?}
-\textbf{Dependency preserving:} Yes, guaranteed by the algorithm (each FD is placed in some fragment, and cover equivalence is preserved).\\
-\pause
-\alert{Also:}\\
-\alert{\textbf{Lossless:} Yes, guaranteed by the 3NF synthesis algorithm.}\medskip
-\end{frame}
-
-\begin{frame}{2(c).\ Is the result in BCNF?}
+\begin{frame}{Question 2.a. Decompose $R$ with $\Sigma$ into a BCNF decomposition using the algorithm from the lecture.}
 \scriptsize
-\begin{columns}
+We found that \(\{A\} \to \{C\}\) violates the BCNF condition. (A is not a superkey)\\
 \pause
-\hspace{0.2cm}
-    \begin{column}{0.23\textwidth}
-        $R_1 = \{A,C,E\}\\
-        \Sigma_1 = \{\{A\}\to\{C\}, \{A\}\to\{E\},\{C,E\}\to\{A\}\}$\\
-        \textbf{Candidate keys:} $\{A\}, \{C,E\}$
-    \end{column}
-    \pause
-    \hspace{-0.35cm}\vline\hspace{0.1cm}
-    \begin{column}{0.23\textwidth}
-        $R_2 = \{F, H\}\\
-        \Sigma_2 = \{\{F\}\to \{H\}\}$\\
-        \textbf{Candidate keys:} $\{F\}$
-    \end{column}
-    \pause
-    \hspace{-0.45cm}\vline\hspace{0.15cm}
-    \begin{column}{0.23\textwidth}
-        $R_4 = \{B,C,D,E\}\\
-        \Sigma_4 = \{\{B,C,E\} \to \{D\}\}\\
-        \textbf{Candidate keys:} \{B,C,E\}$
-    \end{column}
-    \pause
-    \hspace{-0.3cm}\vline\hspace{0.1cm}
-    \begin{column}{0.23\textwidth}
-        $R_5 = \{B,C,E,F,G\}\\
-        \Sigma_5 = \{\{B,C,E,F\} \to \{G\}\}\\
-        \textbf{Candidate keys:} \{B,C,E,F\}$
-    \end{column}
-\end{columns}
-\normalsize
+So, we decompose $R$ with $\Sigma$ as below:\\
+$R_1 = \{A\}^+ = \{A, B, C, D\} \text{ with } \Sigma_1 = \{\{A\} \to \{C\}, \{A\} \to \{B\}, \{B\} \to \{A\}, \{C\} \to \{D\}\}
+$
+
+$R_2 = \{A, E\} \text{ with } \Sigma_2 = \emptyset$
 \pause
-\vspace{0.5cm}
-$\Sigma_1, \Sigma_2, \Sigma_4$ and $\Sigma_5$ are projected dependencies. We obtain these by projecting $\Sigma$ on $R_1, R_2, R_4$ and $R_5$ respectively.\footnote{Dependency projection algorithm: Algorithm~\ref{algorithm:algo}}\\
+
+\(R_2\) with \(\Sigma_2\) is in BCNF.
+
+\(R_1\) with \(\Sigma_1\) is not in BCNF because \(\{C\} \rightarrow \{D\}\) violates the BCNF condition.
 \pause
-\vspace{0.3cm}
-$R_1$ with $\Sigma_1$, $R_2$ with $\Sigma_2$, $R_4$ with $\Sigma_4$, and $R_5$ with $\Sigma_5$ satisfy the BCNF criteria individually.
+
+We decompose it into two fragments:
+
+$R_{1.1} = \{C\}^+ = \{C, D\} \text{ with } \Sigma_{1.1} = \{\{C\} \to \{D\}\}$$
+
+$R_{1.2} = \{A, B, C\} \text{ with } \Sigma_{1.2} = \{\{A\} \to \{B\}, \{A\} \to \{C\}, \{B\} \to \{A\}\}$
+
+\(R_{1.1}\) with \(\Sigma_{1.1}\) is in BCNF.
+
+\(R_{1.2}\) with \(\Sigma_{1.2}\) is in BCNF.
 \pause
-Thus the result is in BCNF. \alert{(This is not a general case though. There is no guarantee that synthesising a 3NF will yield a BCNF too.)}
+
+The final BCNF decomposition is: \(R_2\), \(R_{1.1}\), and \(R_{1.2}\).
+\end{frame}
+
+\begin{frame}{Question 2.b. Is the result dependency preserving?}
+\pause
+First we take a union of all the sets of FDs in the BCNF:
+\begin{align*}
+    \Sigma_U &= \Sigma_{1.1}\cup \Sigma_{1.2}\cup \Sigma_{2}\\
+    & = \{\{C\}\to\{D\}, \{A\}\to\{B,C\}, \{B\}\to\{A\}\}
+\end{align*}
+\pause
+We can see in this case, $\Sigma_U \equiv \Sigma$ as $\Sigma_U$ turns out to be the same as the compact minimal cover.\\
+\pause
+If that is not the case, we have to check $\Sigma_U \vdash fd, \forall fd\in \Sigma$.\\
+\pause
+If this does not hold true for all $fd$s in $\Sigma$, then the decomposition is not dependency preserving.
+
+
+\end{frame}
+
+\begin{frame}{Question 2.c. From the decomposition and the mapping of the attributes and the letters\dots?}
+\pause
+\begin{itemize}
+    \item $\{C,D\} := \{\texttt{postal}, \texttt{country}\}$ \\
+    $\implies$ \texttt{address} entity set.
+    \item $\{A,B,C\} := \{\texttt{email}, \texttt{mobile}, \texttt{postal}\}$\\
+    $\implies$ \texttt{users} entity set with an attribute from \texttt{address}
+    \item $\{A,E\} := \{\texttt{email}, \texttt{name}\}$\\
+    $\implies$ \texttt{register} relationship set using \texttt{email} as the primary key of \texttt{users}.
+\end{itemize}
+    
 \end{frame}
 
 \section{Supplementary}
+% \begin{frame}{Dependency Projection Algorithm}
+% \begin{algorithm}[H]
+% \small
+% \caption{Dependency Projection Algorithm\footnote{\href{https://github.com/pratik2358/fucntional_dep/blob/main/functional_deps.ipynb}
+% {\textcolor{blue}{Link to code$\to$ Cell 1:} \textcolor{red}{project\_dependency}}}}
+% \label{algorithm:algo}
+% \begin{algorithmic}[1]
+% \REQUIRE $\Sigma$: Set of functional dependencies
+% \REQUIRE $R'$: Set of attributes to project on
+% \ENSURE $\Sigma'$: Projected set of functional dependencies
+
+% \STATE Initialize $\Sigma' \gets \emptyset$
+% \FOR{$(lhs\to rhs) \in \Sigma$}
+%     \IF{$lhs \subseteq R'$}
+%         \STATE $y \gets rhs \cap R'$
+%         \IF{$y \neq \emptyset$}
+%             \STATE $\Sigma' \gets \Sigma' \cup \{\{\text{lhs} \to y\}\}$
+%         \ENDIF
+%     \ENDIF
+% \ENDFOR
+% \RETURN $\Sigma'$
+% \end{algorithmic}
+% \end{algorithm}
+% \end{frame}
 
 \begin{frame}{Dependency Projection Algorithm}
 \begin{algorithm}[H]
@@ -276,109 +233,61 @@ Thus the result is in BCNF. \alert{(This is not a general case though. There is 
 \STATE \textbf{return} $\Sigma'$
 \end{algorithmic}
 \end{algorithm}
-
 \end{frame}
 
-\begin{frame}[fragile]{Dependency Projection Example}
-\scriptsize
-\begin{columns}
-  \begin{column}{0.3\textwidth}
-    $R=\{A,B,C,D,E\}$\\[0.2cm]
-    $\Sigma=\{\ \{A\}\!\to\!\{A,B,C\},\ \{A,B\}\!\to\!\{A\},\ \{B,C\}\!\to\!\{A,D\},\ \{B\}\!\to\!\{A,B\},\ \{C\}\!\to\!\{D\}\ \}$\\[0.2cm]
-    $R'=\{A,B,C\}$
-  \end{column}
-  \begin{column}{0.7\textwidth}
-    \tiny
-    $\Sigma' \gets \emptyset$\\[2pt]\pause
+% \begin{frame}{Dependency Projection Example}
+% \scriptsize
+% \begin{columns}
+%     \begin{column}{0.2\textwidth}
+%         $R = \{A,B,C,D,E\}$\\
+% \vspace{0.2cm}
+% $\Sigma =\\ \{ \{ A \} \to \{ A, B, C \},\\ \{ A, B \} \to \{ A \},\\ \{ B, C \} \to \{ A, D \},\\ \{ B \} \to \{ A, B \},\\ \{ C \} \to \{ D \} \}$\\
+% \vspace{0.2cm}
+% $R' = \{A,B,C\}$
+%     \end{column}
+%     \begin{column}{0.8\textwidth}
+%     \pause
+%     \tiny
+%     $\Sigma' = \emptyset$\\
+%     \vspace{0.1cm}
+%     \pause
+%         \textcolor{blue}{$\{A\}\to \{A,B,C\}$}\\
+%         $lhs = \{A\} \text{ is a subset of } R'$\\
+%         $rhs = \{A,B,C\}\\
+%         y = rhs \cap R' = \{A,B,C\}\cap\{A,B,C\} = \{A,B,C\} \neq \emptyset$\\
+%         $\Sigma' = \{\{A\}\to \{A,B,C\}\}$\\
+%         \vspace{0.1cm}
+%     \pause
+%     \textcolor{blue}{$\{A,B\} \to \{A\}$}\\
+%     $lhs = \{A,B\} \text{ is a subset of } R'$\\
+%     $rhs = \{A\}\\
+%     y = rhs \cap R' = \{A\}\cap\{A,B,C\} = \{A\} \neq \emptyset$\\
+%     $\Sigma' = \{\{A\}\to \{A,B,C\}, \{A,B\} \to \{A\}\}$\\
+%     \vspace{0.1cm}
+%     \pause
+%     \textcolor{blue}{$\{B,C\} \to \{A,D\}$}\\
+%     $lhs = \{B,C\} \text{ is a subset of } R'$\\
+%     $rhs = \{A,D\}\\
+%     y = rhs \cap R' = \{A,D\}\cap\{A,B,C\} = \{A\} \neq \emptyset$\\
+%     $\Sigma' = \{\{A\}\to \{A,B,C\}, \{A,B\} \to \{A\}, \{B,C\} \to \{A\}\}$\\
+%     \vspace{0.1cm}
+%     \pause
+%     \textcolor{blue}{$\{B\} \to \{A,B\}$}\\
+%     $lhs = \{B\} \text{ is a subset of } R'$\\
+%     $rhs = \{A,B\}\\
+%     y = rhs \cap R' = \{A,B\}\cap\{A,B,C\} = \{A,B\} \neq \emptyset$\\
+%     $\Sigma' = \{\{A\}\to \{A,B,C\}, \{A,B\} \to \{A\}, \{B,C\} \to \{A\}, \{B\} \to \{A,B\}\}$\\
+%     \vspace{0.1cm}
+%     \pause
+%     \textcolor{blue}{$\{C\} \to \{D\}$}\\
+%     $lhs = \{C\} \text{ is a subset of } R'$\\
+%     $rhs = \{D\}\\
+%     y = rhs \cap R' = \{D\}\cap\{A,B,C\} = \emptyset$\\
+%     \vspace{0.1cm}
+%     \pause
+%     \textcolor{red}{$\Sigma' = \{\{A\}\to \{A,B,C\}, \{A,B\} \to \{A\}, \{B,C\} \to \{A\}, \{B\} \to \{A,B\}\}$}
+%     \end{column}
+% \end{columns}
+% \end{frame}
 
-    \textcolor{blue}{$Y=\{A\}$} \\
-    $T=Y^+ \ (\text{w.r.t. }\Sigma)=\{A,B,C,D\}$,\quad $H=T\cap R'=\{A,B,C\}$\\
-    $\Sigma' \gets \Sigma' \cup \{\{A\}\to\{A,B,C\}\}$\\[4pt]\pause
-
-    \textcolor{blue}{$Y=\{B\}$} \\
-    $T=\{A,B,C,D\}$,\quad $H=\{A,B,C\}$\\
-    $\Sigma' \gets \Sigma' \cup \{\{B\}\to\{A,B,C\}\}$\\[4pt]\pause
-
-    \textcolor{blue}{$Y=\{C\}$} \\
-    $T=\{C,D\}$,\quad $H=\{C\}$\\
-    $\Sigma' \gets \Sigma' \cup \{\{C\}\to\{C\}\}$\\[4pt]\pause
-
-    \textcolor{blue}{$Y=\{A,B\}$} \\
-    $T=\{A,B,C,D\}$,\quad $H=\{A,B,C\}$\\
-    $\Sigma' \gets \Sigma' \cup \{\{A,B\}\to\{A,B,C\}\}$\\[4pt]\pause
-
-    \textcolor{blue}{$Y=\{A,C\}$} \\
-    $T=\{A,B,C,D\}$,\quad $H=\{A,B,C\}$\\
-    $\Sigma' \gets \Sigma' \cup \{\{A,C\}\to\{A,B,C\}\}$\\[4pt]\pause
-
-    \textcolor{blue}{$Y=\{B,C\}$} \\
-    $T=\{A,B,C,D\}$,\quad $H=\{A,B,C\}$\\
-    $\Sigma' \gets \Sigma' \cup \{\{B,C\}\to\{A,B,C\}\}$\\[4pt]\pause
-
-    \textcolor{blue}{$Y=\{A,B,C\}$} \\
-    $T=\{A,B,C,D\}$,\quad $H=\{A,B,C\}$\\
-    $\Sigma' \gets \Sigma' \cup \{\{A,B,C\}\to\{A,B,C\}\}$
-  \end{column}
-\end{columns}
-\end{frame}
-
-\begin{frame}{Dependency Projection Example (Contd.)}
-\textcolor{red}{$\displaystyle
-      \Sigma'=\big\{
-        \{A\}\!\to\!\{A,B,C\},\
-        \{B\}\!\to\!\{A,B,C\},\
-        \{C\}\!\to\!\{C\},\
-        \{A,B\}\!\to\!\{A,B,C\},\
-        \{A,C\}\!\to\!\{A,B,C\},\
-        \{B,C\}\!\to\!\{A,B,C\},\
-        \{A,B,C\}\!\to\!\{A,B,C\}
-      \big\}.
-    $}\\
-    In the last step, reduce the redundancies from $\Sigma'$:\\
-    \textcolor{red}{$\displaystyle
-      \Sigma'=\big\{
-        \{A\}\!\to\!\{B,C\},\
-        \{B\}\!\to\!\{A\}
-      \big\}.
-    $}\\
-    Notice that in this case you could stop after finding the closures of $A$ and $B$ as $\{A\}^+ = R'$ and $\{B\}^+ = R'$, and all other subsets of $R$ contain either $A$ or $B$.
-\end{frame}
-
-\section{Overview}
-\begin{frame}{Overview}
-\begin{center}
-    \includegraphics[width = 1\linewidth]{fd_norm_images/01.png}
-\end{center}
-\end{frame}
-
-\begin{frame}{Overview}
-\begin{center}
-    \includegraphics[width = 1\linewidth]{fd_norm_images/02.png}
-\end{center}
-\end{frame}
-
-\begin{frame}{Overview}
-\begin{center}
-    \includegraphics[width = 1\linewidth]{fd_norm_images/03.png}
-\end{center}
-\end{frame}
-
-\begin{frame}{Overview}
-\begin{center}
-    \includegraphics[width = 1\linewidth]{fd_norm_images/04.png}
-\end{center}
-\end{frame}
-
-\begin{frame}{Overview}
-\begin{center}
-    \includegraphics[width = 1\linewidth]{fd_norm_images/05.png}
-\end{center}
-\end{frame}
-
-\begin{frame}
-\begin{center}
-Questions?\\
-Drop a mail at: pratik.karmakar@u.nus.edu
-\end{center}
-\end{frame}
 \end{document}
