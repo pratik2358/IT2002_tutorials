@@ -187,7 +187,7 @@ Thus, \texttt{student} with $\Sigma_{student}$ is not in BCNF, also not in 3NF.
 
 \begin{frame}{Question 3.b. Consider instead that we replace $\{C\}\to \{D,E\}$ with $\{C,E\}\to \{D\}$ and $\{D\}\to \{C\}$. Is the student table still in BCNF? Is it in 3NF?}
 \scriptsize
-So, our new set of FDs is $\Sigma = \{\{A\}\to\{B\}, \{C,E\}\to \{D\}, \{D\}\to \{C\}, \{A,C,F,G\}\to \{H\}, \{D\}\to \{E\}\}$
+So, our new set of FDs is $\Sigma = \{\{A\}\to\{B\}, \{C,E\}\to \{D\}, \{D\}\to \{C\}, \{A,C,F,G\}\to \{H\}\}$
 \begin{enumerate}
     \item First we project $\Sigma$ on \texttt{student}: So we have $\Sigma_{student} = \{\{C,E\}\to\{D\}, \{D\}\to\{C\}\}$
     \item In the first FD, $\{C,E\}$ is a candidate key (thus a superkey).
