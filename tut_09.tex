@@ -1,0 +1,205 @@
+\documentclass[UTF8]{beamer}
+\usepackage{hyperref}
+\usepackage{outlines}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{moresize}
+\usepackage[english]{babel}
+\usepackage{tikz}
+\usetikzlibrary{overlay-beamer-styles}
+
+\usepackage{latexsym,xcolor,multicol,booktabs,calligra}
+\usepackage{pstricks,listings,stackengine}
+\usepackage[table]{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{cancel}
+
+% Ensure English labels
+\renewcommand{\figurename}{Figure}
+\renewcommand{\algorithmname}{Algorithm}
+
+% Theme (same as your previous)
+\usepackage{SHU}
+
+% --- Small helper defs ---
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{halfgray}{gray}{0.55}
+\definecolor{nus-orange}{RGB}{239,124,0}
+\definecolor{nus-white}{RGB}{255,255,255}
+\definecolor{nus-blue}{RGB}{0,61,124}
+\definecolor{nus-black}{RGB}{0,0,0}
+
+\newcommand\vscore{\mathsf{VScore}}
+\newcommand\Fontvi{\fontsize{6}{7.2}\selectfont}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\q}{$q_\mathrm{ex}$}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries\color{nus-blue},
+  emphstyle=\ttfamily\color{nus-blue},
+  stringstyle=\color{deepgreen},
+  numbers=left,
+  numberstyle=\small\color{halfgray},
+  rulesepcolor=\color{nus-orange},
+  frame=shadowbox,
+}
+
+\author{\href{https://pratik2358.github.io/}{Pratik Karmakar}}
+\title{IT5008: Tutorial 9 — Third Normal Forms}
+\institute{
+  School of Computing,\\
+  National University of Singapore
+}
+\date{AY25/26 S1}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \begin{figure}[htpb]
+    \begin{center}
+      \includegraphics[keepaspectratio, scale=0.18]{nus-logo.png}
+    \end{center}
+  \end{figure}
+\end{frame}
+
+\section{Question}
+\begin{frame}{Question}
+\small
+Your company, Apasaja Private Limited, is commissioned by an online company offering several services to design the relational schema the management of their users' profiles. A service is fully described and identified by its name. Each user can register to one or more services. A user is uniquely identified by her email as well as by her mobile number. Each user has both a postal address and a country of residence. The postal address, however, unambiguously identifies the country in which it is located. There can be several users with the same
+address.
+
+However, we are only given an abstract schema for this application. 
+Consider the relations \( R = \{ A, B, C, D, E \} \) with the set of functional dependencies \( \Sigma = \{ \{ A \} \to \{ A, B, C \}, \{ A, B \} \to \{ A \}, \{ B, C \} \to \{ A, D \}, \{ B \} \to \{ A, B \}, \{ C \} \to \{ D \} \} \).
+
+\end{frame}
+
+\begin{frame}{Question}
+1. Normal Forms
+\begin{itemize}
+    \item[(a)] Is \( R \) with \( \Sigma \) in 3NF?
+\end{itemize}
+
+2. Normalisation
+\begin{itemize}
+    \item[(a)] Decompose $R$ with $\Sigma$ into a 3NF decomposition using the algorithm from the lecture.
+    \item[(b)] Is the result dependency preserving?
+\end{itemize}
+\end{frame}
+\begin{frame}{Question}
+\tiny
+3. 3NF or BCNF.\\
+In this question, we will be revisiting the “issues” with the original schema from “Tutorial: Creating and Populating Tables”. For simplicity, we will work with only the relevant
+attributes. The following tables provide the mapping from those attributes to letters.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{tut_09_images/tables.png}
+    % \caption{Caption}
+    \label{fig:tables}
+\end{figure}
+
+Note that some attributes are not listed with the table as they are referencing another table. We assume those attributes are present nonetheless.
+
+You are advised to figure out the functional dependencies on your own. Check that they match the following set of functional dependencies.
+
+$$\Sigma = \{\{A\}\to\{B\}, \{C\}\to \{D,E\}, \{A,C,F,G\}\to \{H\}\}$$
+\end{frame}
+
+\begin{frame}{Question}
+    \begin{itemize}
+        \item[(a)] Recall that we found that \texttt{department} uniquely identifies faculty. This is represented as $\{D\}\to \{E\}$. Is the table still in BCNF if we add $\{D\}\to\{E\}$ to $\Sigma$? 
+        \item[(b)] Consider instead that we replace $\{C\}\to \{D,E\}$ with $\{C,E\}\to \{D\}$ and $\{D\}\to \{C\}$. Is the student table still in BCNF? Is it in 3NF? 
+    \end{itemize}
+\end{frame}
+
+\section{Solutions}
+
+\begin{frame}{Question 1.a. Is $R$ with $\Sigma$ in 3NF?}
+\pause
+\begin{columns}
+    \begin{column}{\textwidth}
+        \begin{block}{Criteria for 3NF}
+    If $X\to \{A\} \in \Sigma$:
+    \begin{itemize}
+        \item $X\to \{A\}$ is trivial \alert{or}
+        \item $X$ is a superkey \alert{or}
+        \item $A$ is a prime attribute
+    \end{itemize}
+\end{block}
+    \end{column}
+\end{columns}
+
+\pause
+\textbf{Compact minimal cover:}
+        $
+        \{\{A\} \to \{B, C\}, 
+        \{B\} \to \{A\},
+        \{C\} \to \{D\}\}
+        $\\
+\textbf{Candidate keys:} $\{A,E\}$ and \{B,E\}\\
+We see that $\{C\}\to \{D\}$ violates the 3NF criteria. Thus $R$ with $\Sigma$ is not in 3NF.
+\end{frame}
+
+\begin{frame}{Question 2.a. Decompose $R$ with $\Sigma$ into a 3NF decomposition using the algorithm from the lecture.}
+\scriptsize
+We start by finding the \textbf{compact minimal cover}:\\
+$$\Sigma^* = \{\{A\}\to\{B,C\}, \{B\}\to\{A\},\{C\}\to\{D\}\}$$
+
+We synthesize a relation for each FD in $\Sigma^*$:\\
+$$R_1 = \{A,B,C\}, R_2 = \{A,B\}, R_3 = \{C,D\}$$
+
+In general, if any of these relations is subsumed by another one, it can be removed. Thus, as, $R_2\subset R_1$, we remove $R1$.
+
+If none of the relations synthesised contains a candidate key, we add a relation holding the candidate key. Thus the final 3NF decomposition is:\\
+$$R_1 = \{A,B,C\}, R_3 = \{C,D\}, R_4 = \{A,E\}$$ ($R_4$ could be $\{B,E\}$ as well)
+\end{frame}
+
+\begin{frame}{Question 2.b. Is the result dependency preserving?}
+\pause
+Yes, this is guaranteed by the algorithm.
+\end{frame}
+
+\begin{frame}{Question 3.a. Recall that we found that \texttt{department} uniquely identifies faculty\dots add $\{D\}\to\{E\}$ to $\Sigma$? }
+\scriptsize
+So, our new set of FDs is $\Sigma = \{\{A\}\to\{B\}, \{C\}\to \{D,E\}, \{A,C,F,G\}\to \{H\}, \{D\}\to \{E\}\}$
+\begin{enumerate}
+    \item First we project $\Sigma$ on \texttt{student}: So we have $\Sigma_{student} = \{\{C\}\to\{D,E\}, \{D\}\to\{E\}\}$
+    \item The candidate key of \texttt{student} with $\Sigma_{student}$ is $\{C\}$.
+    \item $\{D\}$ is not a superkey of \texttt{student}.
+    \item $E$ is not a prime attribute.
+\end{enumerate}
+Thus, \texttt{student} with $\Sigma_{student}$ is not in BCNF, also not in 3NF.
+\end{frame}
+
+\begin{frame}{Question 3.b. Consider instead that we replace $\{C\}\to \{D,E\}$ with $\{C,E\}\to \{D\}$ and $\{D\}\to \{C\}$. Is the student table still in BCNF? Is it in 3NF?}
+\scriptsize
+So, our new set of FDs is $\Sigma = \{\{A\}\to\{B\}, \{C,E\}\to \{D\}, \{D\}\to \{C\}, \{A,C,F,G\}\to \{H\}, \{D\}\to \{E\}\}$
+\begin{enumerate}
+    \item First we project $\Sigma$ on \texttt{student}: So we have $\Sigma_{student} = \{\{C,E\}\to\{D\}, \{D\}\to\{C\}\}$
+    \item In the first FD, $\{C,E\}$ is a candidate key (thus a superkey).
+    \item But in the second FD, while, $C$ is a prime attribute, $\{D\}$ is not a superkey of \texttt{student} with $\Sigma_{student}$. This violates BCNF, but it still is in 3NF.
+\end{enumerate}
+\end{frame}
+
+
+\begin{frame}
+\begin{center}
+Questions?\\
+Drop a mail at: pratik.karmakar@u.nus.edu
+\end{center}
+\end{frame}
+\end{document}
