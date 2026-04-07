@@ -58,7 +58,7 @@
 }
 
 \author{\href{https://pratik2358.github.io/}{Pratik Karmakar}}
-\title{IT5008: Tutorial 9 — Third Normal Forms}
+\title{IT2002: Tutorial 9 — Third Normal Forms}
 \institute{
   School of Computing,\\
   National University of Singapore
@@ -121,8 +121,8 @@ $$\Sigma = \{\{A\}\to\{B\}, \{C\}\to \{D,E\}, \{A,C,F,G\}\to \{H\}\}$$
 
 \begin{frame}{Question}
     \begin{itemize}
-        \item[(a)] Recall that we found that \texttt{department} uniquely identifies faculty. This is represented as $\{D\}\to \{E\}$. Is the table still in BCNF if we add $\{D\}\to\{E\}$ to $\Sigma$? 
-        \item[(b)] Consider instead that we replace $\{C\}\to \{D,E\}$ with $\{C,E\}\to \{D\}$ and $\{D\}\to \{C\}$. Is the student table still in BCNF? Is it in 3NF? 
+        \item[(a)] Recall that we found that \texttt{department} uniquely identifies faculty. This is represented as $\{D\}\to \{E\}$. Is the \texttt{student} table still in BCNF if we add $\{D\}\to\{E\}$ to $\Sigma$? 
+        \item[(b)] Consider instead that we replace $\{C\}\to \{D,E\}$ with $\{C,E\}\to \{D\}$ and $\{D\}\to \{C\}$. Is the \texttt{student} table still in BCNF? Is it in 3NF? 
     \end{itemize}
 \end{frame}
 
